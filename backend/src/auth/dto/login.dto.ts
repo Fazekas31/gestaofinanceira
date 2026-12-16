@@ -1,9 +1,6 @@
 import { Transform } from 'class-transformer';
 import { IsEmail, IsNotEmpty, IsString } from 'class-validator';
-
-function normalizeEmail({ value }: { value: unknown }): unknown {
-  return typeof value === 'string' ? value.trim().toLowerCase() : value;
-}
+import { normalizeEmail } from '../../common/utils/transforms';
 
 export class LoginDto {
   @Transform(normalizeEmail)

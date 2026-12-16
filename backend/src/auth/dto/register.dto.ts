@@ -6,14 +6,7 @@ import {
   MaxLength,
   MinLength,
 } from 'class-validator';
-
-function trimString({ value }: { value: unknown }): unknown {
-  return typeof value === 'string' ? value.trim() : value;
-}
-
-function normalizeEmail({ value }: { value: unknown }): unknown {
-  return typeof value === 'string' ? value.trim().toLowerCase() : value;
-}
+import { normalizeEmail, trimString } from '../../common/utils/transforms';
 
 export class RegisterDto {
   @Transform(trimString)

@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { AppLayout } from './components/AppLayout';
 import { ProtectedRoute } from './components/ProtectedRoute';
+import { CategoriesPage } from './pages/CategoriesPage';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 
@@ -28,10 +29,7 @@ export function App() {
             path="/transactions"
             element={<PlaceholderPage title="Transações" />}
           />
-          <Route
-            path="/categories"
-            element={<PlaceholderPage title="Categorias" />}
-          />
+          <Route path="/categories" element={<CategoriesPage />} />
         </Route>
       </Route>
 
