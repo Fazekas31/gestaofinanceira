@@ -7,6 +7,7 @@ import {
 } from '../api/transactions';
 import { useToast } from '../contexts/ToastContext';
 import { extractApiErrorMessage } from '../lib/api';
+import { sanitizePeriodFilters } from '../lib/formatters';
 import type {
   CreateTransactionPayload,
   ListTransactionsFilters,
@@ -16,9 +17,18 @@ import type {
 export const TRANSACTIONS_QUERY_KEY = ['transactions'] as const;
 
 export function useTransactions(filters: ListTransactionsFilters) {
+  const period = sanitizePeriodFilters(filters.startDate, filters.endDate);
+  const sanitizedFilters: ListTransactionsFilters = {
+    page: filters.page,
+    limit: filters.limit,
+    ...(filters.type ? { type: filters.type } : {}),
+    ...(filters.categoryId ? { categoryId: filters.categoryId } : {}),
+    ...period,
+  };
+
   return useQuery({
-    queryKey: [...TRANSACTIONS_QUERY_KEY, filters],
-    queryFn: () => listTransactions(filters),
+    queryKey: [...TRANSACTIONS_QUERY_KEY, sanitizedFilters],
+    queryFn: () => listTransactions(sanitizedFilters),
   });
 }
 

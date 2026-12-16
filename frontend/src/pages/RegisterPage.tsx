@@ -66,6 +66,7 @@ export function RegisterPage() {
               id="name"
               type="text"
               required
+              autoComplete="name"
               maxLength={100}
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -85,6 +86,7 @@ export function RegisterPage() {
               id="email"
               type="email"
               required
+              autoComplete="email"
               maxLength={150}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -104,6 +106,7 @@ export function RegisterPage() {
               id="password"
               type="password"
               required
+              autoComplete="new-password"
               minLength={6}
               maxLength={72}
               value={password}
