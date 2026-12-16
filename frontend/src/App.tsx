@@ -1,14 +1,41 @@
+import { Navigate, Route, Routes } from 'react-router-dom';
+import { AppLayout } from './components/AppLayout';
+import { ProtectedRoute } from './components/ProtectedRoute';
+import { LoginPage } from './pages/LoginPage';
+import { RegisterPage } from './pages/RegisterPage';
+
+function PlaceholderPage({ title }: { title: string }) {
+  return (
+    <div className="rounded-xl border border-slate-200 bg-white p-6">
+      <h1 className="text-xl font-bold text-slate-900">{title}</h1>
+    </div>
+  );
+}
+
 export function App() {
   return (
-    <main className="min-h-screen flex items-center justify-center bg-slate-50 p-6">
-      <div className="rounded-xl border border-slate-200 bg-white p-8 shadow-sm text-center">
-        <h1 className="text-2xl font-bold text-slate-900">
-          Gestão Financeira Corporativa
-        </h1>
-        <p className="mt-2 text-sm text-slate-600">
-          Plataforma pronta para inicialização.
-        </p>
-      </div>
-    </main>
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
+
+      <Route element={<ProtectedRoute />}>
+        <Route element={<AppLayout />}>
+          <Route
+            path="/dashboard"
+            element={<PlaceholderPage title="Dashboard" />}
+          />
+          <Route
+            path="/transactions"
+            element={<PlaceholderPage title="Transações" />}
+          />
+          <Route
+            path="/categories"
+            element={<PlaceholderPage title="Categorias" />}
+          />
+        </Route>
+      </Route>
+
+      <Route path="*" element={<Navigate to="/dashboard" replace />} />
+    </Routes>
   );
 }
