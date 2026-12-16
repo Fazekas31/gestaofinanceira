@@ -37,6 +37,7 @@ export function DashboardPage() {
         </div>
         <button
           type="button"
+          data-tour="dashboard-new-tx"
           onClick={() => setIsModalOpen(true)}
           className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
         >
@@ -45,7 +46,10 @@ export function DashboardPage() {
         </button>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-3">
+      <div
+        data-tour="dashboard-period"
+        className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-3"
+      >
         <div>
           <label
             htmlFor="dashboard-start-date"

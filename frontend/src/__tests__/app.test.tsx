@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
 import { AuthProvider } from '../contexts/AuthContext';
 import { ToastProvider } from '../contexts/ToastContext';
+import { ONBOARDING_STORAGE_KEY } from '../hooks/useOnboardingTour';
 import { api, AUTH_TOKEN_KEY } from '../lib/api';
 
 function renderWithProviders(initialRoute: string) {
@@ -52,6 +53,7 @@ describe('Frontend UI Seams', () => {
 
   it('renders dashboard metrics strictly from API payload and forwards period filters', async () => {
     localStorage.setItem(AUTH_TOKEN_KEY, 'valid-token');
+    localStorage.setItem(ONBOARDING_STORAGE_KEY, '1');
     const getSpy = vi.spyOn(api, 'get').mockImplementation(async (url) => {
       if (url === '/auth/me') {
         return {
@@ -106,6 +108,7 @@ describe('Frontend UI Seams', () => {
 
   it('renders transactions list and requests filtered data when type changes', async () => {
     localStorage.setItem(AUTH_TOKEN_KEY, 'valid-token');
+    localStorage.setItem(ONBOARDING_STORAGE_KEY, '1');
     const getSpy = vi.spyOn(api, 'get').mockImplementation(async (url) => {
       if (url === '/auth/me') {
         return {
@@ -171,5 +174,61 @@ describe('Frontend UI Seams', () => {
         params: { page: 1, limit: 10, type: 'EXPENSE' },
       });
     });
+  });
+
+  it('shows balloon onboarding tour on first visit and allows skipping and replaying', async () => {
+    localStorage.setItem(AUTH_TOKEN_KEY, 'valid-token');
+    vi.spyOn(api, 'get').mockImplementation(async (url) => {
+      if (url === '/auth/me') {
+        return {
+          data: {
+            data: {
+              id: 'u1',
+              name: 'Ana Silva',
+              email: 'ana@teck.com.br',
+              createdAt: '2026-12-01T00:00:00.000Z',
+            },
+          },
+        };
+      }
+      if (url === '/categories') {
+        return { data: { data: [] } };
+      }
+      if (url === '/dashboard') {
+        return {
+          data: {
+            data: {
+              balance: 0,
+              totalIncome: 0,
+              totalExpense: 0,
+              topExpenseCategories: [],
+            },
+          },
+        };
+      }
+      throw new Error(`Unexpected GET ${url}`);
+    });
+
+    const user = userEvent.setup();
+    renderWithProviders('/dashboard');
+
+    const dialog = await screen.findByRole('dialog', {
+      name: /tutorial guiado/i,
+    });
+    expect(dialog).toHaveTextContent('Passo 1 de 5');
+
+    await user.click(screen.getByRole('button', { name: /próximo/i }));
+    expect(dialog).toHaveTextContent('Passo 2 de 5');
+
+    await user.click(screen.getByRole('button', { name: /pular/i }));
+    expect(
+      screen.queryByRole('dialog', { name: /tutorial guiado/i }),
+    ).not.toBeInTheDocument();
+    expect(localStorage.getItem(ONBOARDING_STORAGE_KEY)).toBe('1');
+
+    await user.click(screen.getByRole('button', { name: /tutorial/i }));
+    expect(
+      await screen.findByRole('dialog', { name: /tutorial guiado/i }),
+    ).toHaveTextContent('Passo 1 de 5');
   });
 });
