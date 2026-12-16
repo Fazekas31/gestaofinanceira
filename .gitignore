@@ -1,0 +1,26 @@
+# Dependencies & Build
+node_modules/
+dist/
+build/
+.vite/
+
+# Environment
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Logs & Test Outputs
+*.log
+npm-debug.log*
+coverage/
+.nyc_output/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local scratch
+.scratch/
