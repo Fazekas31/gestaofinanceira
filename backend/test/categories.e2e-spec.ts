@@ -78,6 +78,13 @@ describe('Categories (e2e)', () => {
       .expect(200);
     expect(patchRes.body.data.description).toBe('Uber e combustível');
 
+    const clearedRes = await request(server)
+      .patch(`/categories/${transpRes.body.data.id}`)
+      .set('Authorization', `Bearer ${userA.accessToken}`)
+      .send({ description: '' })
+      .expect(200);
+    expect(clearedRes.body.data.description).toBeNull();
+
     await request(server)
       .delete(`/categories/${transpRes.body.data.id}`)
       .set('Authorization', `Bearer ${userA.accessToken}`)

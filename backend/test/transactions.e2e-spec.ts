@@ -106,6 +106,35 @@ describe('Transactions (e2e)', () => {
         type: 'INVALID',
       })
       .expect(400);
+
+    await request(server)
+      .post('/transactions')
+      .set('Authorization', `Bearer ${userA.accessToken}`)
+      .send({
+        description: 'Overflow',
+        amount: 99999999999,
+        categoryId: foodCatId,
+        date: '2026-12-10',
+        type: 'EXPENSE',
+      })
+      .expect(400);
+
+    await request(server)
+      .post('/transactions')
+      .set('Authorization', `Bearer ${userA.accessToken}`)
+      .send({
+        description: 'Data inválida no calendário',
+        amount: 50,
+        categoryId: foodCatId,
+        date: '2026-02-31',
+        type: 'EXPENSE',
+      })
+      .expect(400);
+
+    await request(server)
+      .get('/transactions?startDate=2026-12-20&endDate=2026-12-01')
+      .set('Authorization', `Bearer ${userA.accessToken}`)
+      .expect(400);
   });
 
   it('paginates and filters transactions by type, categoryId, and inclusive period', async () => {

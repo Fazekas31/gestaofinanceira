@@ -11,7 +11,7 @@ import {
   TRANSACTION_WITH_CATEGORY_SELECT,
   TransactionResponse,
 } from './types/transaction-response';
-import { buildDateFilter, parseStartDate } from './utils/period';
+import { buildDateFilter, parseUtcDate } from './utils/period';
 
 @Injectable()
 export class TransactionsService {
@@ -30,7 +30,7 @@ export class TransactionsService {
       data: {
         description: dto.description,
         amount: dto.amount,
-        date: parseStartDate(dto.date),
+        date: parseUtcDate(dto.date),
         type: dto.type,
         categoryId: dto.categoryId,
         userId,
@@ -107,7 +107,7 @@ export class TransactionsService {
         ...(dto.description !== undefined ? { description: dto.description } : {}),
         ...(dto.amount !== undefined ? { amount: dto.amount } : {}),
         ...(dto.categoryId !== undefined ? { categoryId: dto.categoryId } : {}),
-        ...(dto.date !== undefined ? { date: parseStartDate(dto.date) } : {}),
+        ...(dto.date !== undefined ? { date: parseUtcDate(dto.date) } : {}),
         ...(dto.type !== undefined ? { type: dto.type } : {}),
       },
       select: TRANSACTION_WITH_CATEGORY_SELECT,

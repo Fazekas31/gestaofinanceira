@@ -41,10 +41,10 @@ type TransactionWithCategory = Prisma.TransactionGetPayload<{
 }>;
 
 export function toTransactionResponse(
-  record: TransactionWithCategory,
+  transaction: TransactionWithCategory,
 ): TransactionResponse {
   return {
-    ...record,
-    amount: Number(record.amount),
+    ...transaction,
+    amount: Number(transaction.amount),
   };
 }

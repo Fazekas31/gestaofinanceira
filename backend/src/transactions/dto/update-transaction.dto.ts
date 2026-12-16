@@ -9,9 +9,12 @@ import {
   IsPositive,
   IsString,
   IsUUID,
+  Max,
   MaxLength,
 } from 'class-validator';
 import { trimString } from '../../common/utils/transforms';
+
+const MAX_TRANSACTION_AMOUNT = 9999999999.99;
 
 export class UpdateTransactionDto {
   @Transform(trimString)
@@ -25,6 +28,9 @@ export class UpdateTransactionDto {
   @Type(() => Number)
   @IsNumber({ maxDecimalPlaces: 2 })
   @IsPositive({ message: 'O valor deve ser maior que zero.' })
+  @Max(MAX_TRANSACTION_AMOUNT, {
+    message: 'O valor excede o limite suportado.',
+  })
   amount?: number;
 
   @IsOptional()
@@ -32,7 +38,7 @@ export class UpdateTransactionDto {
   categoryId?: string;
 
   @IsOptional()
-  @IsDateString({}, { message: 'Data inválida.' })
+  @IsDateString({ strict: true }, { message: 'Data inválida.' })
   date?: string;
 
   @IsOptional()

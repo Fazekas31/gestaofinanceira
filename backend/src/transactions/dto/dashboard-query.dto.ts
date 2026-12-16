@@ -2,10 +2,10 @@ import { IsDateString, IsOptional } from 'class-validator';
 
 export class DashboardQueryDto {
   @IsOptional()
-  @IsDateString()
+  @IsDateString({ strict: true })
   startDate?: string;
 
   @IsOptional()
-  @IsDateString()
+  @IsDateString({ strict: true })
   endDate?: string;
 }

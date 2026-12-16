@@ -1,8 +1,9 @@
+import { BadRequestException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 
 const DATE_ONLY_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
-export function parseStartDate(value: string): Date {
+export function parseUtcDate(value: string): Date {
   if (DATE_ONLY_PATTERN.test(value)) {
     return new Date(`${value}T00:00:00.000Z`);
   }
@@ -24,12 +25,17 @@ export function buildDateFilter(
     return undefined;
   }
 
-  const filter: Prisma.DateTimeFilter = {};
-  if (startDate) {
-    filter.gte = parseStartDate(startDate);
+  const gte = startDate ? parseUtcDate(startDate) : undefined;
+  const lte = endDate ? parseEndDate(endDate) : undefined;
+
+  if (gte && lte && gte.getTime() > lte.getTime()) {
+    throw new BadRequestException(
+      'A data inicial deve ser anterior ou igual à data final.',
+    );
   }
-  if (endDate) {
-    filter.lte = parseEndDate(endDate);
-  }
-  return filter;
+
+  return {
+    ...(gte ? { gte } : {}),
+    ...(lte ? { lte } : {}),
+  };
 }

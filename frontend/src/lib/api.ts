@@ -58,3 +58,13 @@ export function extractApiErrorMessage(
   }
   return fallback;
 }
+
+export function cleanQueryParams<T extends object>(
+  filters: T,
+): Record<string, string | number> {
+  return Object.fromEntries(
+    Object.entries(filters).filter(
+      ([, value]) => value !== undefined && value !== '',
+    ),
+  ) as Record<string, string | number>;
+}

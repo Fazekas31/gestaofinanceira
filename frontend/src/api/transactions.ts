@@ -1,4 +1,4 @@
-import { api } from '../lib/api';
+import { api, cleanQueryParams } from '../lib/api';
 import type { ApiResponse, PaginatedResponse } from '../types/api';
 import type {
   CreateTransactionPayload,
@@ -10,11 +10,7 @@ import type {
 export async function listTransactions(
   filters: ListTransactionsFilters,
 ): Promise<PaginatedResponse<Transaction>> {
-  const params = Object.fromEntries(
-    Object.entries(filters).filter(
-      ([, value]) => value !== undefined && value !== '',
-    ),
-  );
+  const params = cleanQueryParams(filters);
   const response = await api.get<PaginatedResponse<Transaction>>(
     '/transactions',
     { params },

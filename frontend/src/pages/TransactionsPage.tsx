@@ -120,20 +120,19 @@ export function TransactionsPage() {
       )}
 
       {!isLoading && !isError && transactions.length > 0 && (
-        <>
-          <TransactionTable
-            transactions={transactions}
-            isDeleting={deleteMutation.isPending}
-            onEdit={openEditModal}
-            onDelete={(tx) => void handleDelete(tx)}
-          />
-          {meta && (
-            <Pagination
-              meta={meta}
-              onPageChange={(page) => handleFilterChange({ page })}
-            />
-          )}
-        </>
+        <TransactionTable
+          transactions={transactions}
+          isDeleting={deleteMutation.isPending}
+          onEdit={openEditModal}
+          onDelete={(tx) => void handleDelete(tx)}
+        />
+      )}
+
+      {!isLoading && !isError && meta && (transactions.length > 0 || meta.page > 1) && (
+        <Pagination
+          meta={meta}
+          onPageChange={(page) => handleFilterChange({ page })}
+        />
       )}
 
       <TransactionFormModal

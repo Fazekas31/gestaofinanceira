@@ -66,6 +66,7 @@ export function RegisterPage() {
               id="name"
               type="text"
               required
+              maxLength={100}
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Ana Silva"
@@ -84,6 +85,7 @@ export function RegisterPage() {
               id="email"
               type="email"
               required
+              maxLength={150}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="ana@tecksolucoes.com.br"
@@ -103,6 +105,7 @@ export function RegisterPage() {
               type="password"
               required
               minLength={6}
+              maxLength={72}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••"

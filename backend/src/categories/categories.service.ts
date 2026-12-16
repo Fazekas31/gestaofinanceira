@@ -22,12 +22,7 @@ export class CategoriesService {
         },
       });
     } catch (error) {
-      if (
-        error instanceof Prisma.PrismaClientKnownRequestError &&
-        error.code === 'P2002'
-      ) {
-        throw new ConflictException('Já existe uma categoria com este nome.');
-      }
+      this.rethrowConflictIfDuplicate(error);
       throw error;
     }
   }
@@ -67,12 +62,7 @@ export class CategoriesService {
         },
       });
     } catch (error) {
-      if (
-        error instanceof Prisma.PrismaClientKnownRequestError &&
-        error.code === 'P2002'
-      ) {
-        throw new ConflictException('Já existe uma categoria com este nome.');
-      }
+      this.rethrowConflictIfDuplicate(error);
       throw error;
     }
   }
@@ -90,5 +80,14 @@ export class CategoriesService {
     }
 
     return this.prisma.category.delete({ where: { id } });
+  }
+
+  private rethrowConflictIfDuplicate(error: unknown): void {
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === 'P2002'
+    ) {
+      throw new ConflictException('Já existe uma categoria com este nome.');
+    }
   }
 }
