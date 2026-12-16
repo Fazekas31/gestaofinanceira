@@ -1,0 +1,12 @@
+export interface TopExpenseCategory {
+  categoryId: string;
+  categoryName: string;
+  total: number;
+}
+
+export interface DashboardSummary {
+  balance: number;
+  totalIncome: number;
+  totalExpense: number;
+  topExpenseCategories: TopExpenseCategory[];
+}
