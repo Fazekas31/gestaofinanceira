@@ -3,7 +3,8 @@
 Plataforma interna para registro, categorização e acompanhamento de movimentações financeiras corporativas, construída com **NestJS**, **Prisma**, **PostgreSQL** e **React + TypeScript**.
 
 - **Repositório:** https://github.com/Fazekas31/gestaofinanceira
-- **Deploy Público (Frontend / API):** _Aguardando publicação em Vercel + Render (`render.yaml` e `frontend/vercel.json` incluídos neste repositório; consulte a seção [Deploy](#-deploy) abaixo)._
+- **Deploy Público (Frontend — Netlify):** https://stately-valkyrie-63d524.netlify.app
+- **Deploy Público (API — Render):** https://gestao-financeira-api-ubnn.onrender.com (healthcheck: `GET /health`)
 
 ---
 
@@ -127,6 +128,9 @@ VITE_API_URL=http://localhost:3000
 
 ## Deploy
 
-Os arquivos de configuração já estão prontos no repositório:
-- **Backend + PostgreSQL (Render):** [render.yaml](./render.yaml) — conecte o repositório no Render via *Blueprint* e configure `CORS_ORIGIN` com a URL do frontend publicado.
-- **Frontend (Vercel):** [frontend/vercel.json](./frontend/vercel.json) — selecione `frontend` como *Root Directory* e configure a variável `VITE_API_URL` apontando para a URL da API no Render.
+A aplicação está publicada em produção:
+- **Frontend (Netlify):** https://stately-valkyrie-63d524.netlify.app — configurado com [frontend/netlify.toml](./frontend/netlify.toml) e [frontend/public/_redirects](./frontend/public/_redirects) (`Base directory: frontend`, `Build command: npm run build`, `Publish directory: frontend/dist`, variável `VITE_API_URL=https://gestao-financeira-api-ubnn.onrender.com`).
+- **Backend + PostgreSQL (Render):** https://gestao-financeira-api-ubnn.onrender.com — provisionado via Blueprint [render.yaml](./render.yaml) (PostgreSQL gerenciado + serviço Node com migrations e seed idempotente automáticos no start, e `CORS_ORIGIN=https://stately-valkyrie-63d524.netlify.app`).
+- **Alternativa (Vercel):** [frontend/vercel.json](./frontend/vercel.json) também está incluído caso deseje publicar o frontend na Vercel.
+
+> *Nota sobre o plano gratuito do Render:* após períodos de inatividade, a primeira requisição à API pode levar ~30–50 segundos para acordar o container.
